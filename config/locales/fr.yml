@@ -1,0 +1,10 @@
+fr:
+  tag_archive_menu: "Tags archivés"
+  tag_archive_title: "Tags"
+  tag_archive_archived_only: "Archivés"
+  tag_archive_usage: "Utilisation"
+  tag_archive_status: "Statut"
+  tag_archive_archive: "Archiver"
+  tag_archive_unarchive: "Désarchiver"
+  tag_archive_archived_notice: "Tag archivé."
+  tag_archive_unarchived_notice: "Tag désarchivé."

@@ -1,0 +1,33 @@
+<%= title l(:tag_archive_title) %>
+
+<p>
+  <%= link_to l(:label_all), tag_archive_path, class: (@archived_only ? nil : 'selected') %> |
+  <%= link_to l(:tag_archive_archived_only), tag_archive_path(show: 'archived'), class: (@archived_only ? 'selected' : nil) %>
+</p>
+
+<table class="list">
+  <thead>
+    <tr>
+      <th><%= l(:field_name) %></th>
+      <th><%= l(:tag_archive_usage) %></th>
+      <th><%= l(:tag_archive_status) %></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tags.each do |tag| %>
+      <tr class="<%= cycle('odd', 'even') %>">
+        <td><%= tag.name %></td>
+        <td><%= tag.taggings_count %></td>
+        <td><%= tag.archived ? l(:tag_archive_archived_only) : '' %></td>
+        <td>
+          <% if tag.archived %>
+            <%= button_to l(:tag_archive_unarchive), unarchive_tag_archive_path(tag), method: :post, class: 'button-small' %>
+          <% else %>
+            <%= button_to l(:tag_archive_archive), archive_tag_archive_path(tag), method: :post, class: 'button-small' %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
